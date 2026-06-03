@@ -9,6 +9,7 @@ export const routes = {
   helpGallery: '/Home/HelpGallery',
   helpFAQ: '/Home/HelpFAQ',
   indicatorList: (categoryId: number, page: number) => `/Home/IndicatorList/${categoryId}/${page}`,
+  litCounter: '/Demo/LitCounter',
 } as const;
 
 export type RouteName = keyof typeof routes;
