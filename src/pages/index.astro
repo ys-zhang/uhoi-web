@@ -1,17 +1,128 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { totalCount, categoryCount } from '../data/categories';
 
+const chartData = [
+  { name: 'NCAD', desc: 'Nucleic Acid', value: 32083 },
+  { name: 'PRTM', desc: 'Proteome', value: 16217 },
+  { name: 'MTBM', desc: 'Metabolome', value: 2030 },
+  { name: 'ICPC', desc: 'Immunological Cell Phenotyping Characteristics', value: 1346 },
+  { name: 'IMMC', desc: 'Integrated Multidimensional Microbiome Characteristics', value: 1255 },
+  { name: 'MRTM', desc: 'Multidimensional Radiomic Texture and Morphology', value: 856 },
+  { name: 'OMMT', desc: 'Ocular Multimodal Metrics', value: 841 },
+  { name: 'CSPC', desc: 'Comprehensive Systemic Physiological Characteristics', value: 677 },
+  { name: 'APFG', desc: 'Auditory Physiological Function', value: 584 },
+  { name: 'BCSM', desc: 'Body Composition and Skeletal Metrics', value: 555 },
+  { name: 'HEQN', desc: 'Health Questionnaire', value: 444 },
+  { name: 'PPSF', desc: 'Physiological Performance and Structural Features', value: 297 },
+  { name: 'SAEC', desc: 'Sleep Architecture and Event Characteristics', value: 277 },
+  { name: 'VAPF', desc: 'Vocal Acoustics and Perturbation Features', value: 181 },
+  { name: 'CFLD', desc: 'Craniofacial Linear Distances', value: 171 },
+  { name: 'BCPT', desc: 'Behavioral and Cognitive-Psychological Traits', value: 148 },
+  { name: 'MASP', desc: 'Macrostructural Anatomy and Signal Properties', value: 142 },
+  { name: 'CECC', desc: 'Cardiac Electrophysiological Characteristics', value: 98 },
+  { name: 'BCHC', desc: 'Biochemistry and Hematology Characteristics', value: 95 },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Indicator Search">
+  <section class="max-w-full mx-auto mb-6 bg-[#0d47a1]">
+    <form action="/Home/Search" class="search-box rounded-lg p-4">
+      <div class="container mx-auto px-4">
+        <h1 class="text-xl text-white font-bold">
+          UHOI Server provides unified search and navigation across Indicator Name—Meaning group code—UHOI,
+          aggregating key metadata including unique concepts, dimensional units, provenance, and logic domain
+          to support feature matching, standardization, and method reuse, with continuous expansion for research
+          and applications.
+        </h1>
+      </div>
+      <div class="container mx-auto px-4 py-2">
+        <h1 class="text-xl font-bold text-white">&nbsp;</h1>
+      </div>
+      <div class="flex items-center border-0 border-white rounded-full px-6 py-2 bg-white">
+        <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input
+          type="search"
+          name="SearchContent"
+          class="w-full outline-none text-gray-800"
+          placeholder="input search content ..."
+          aria-label="search field"
+        />
+        <button type="submit" class="bg-[#1e88e5] text-white px-6 py-1 rounded-full hover:bg-blue-700 transition">
+          Search
+        </button>
+      </div>
+      <div class="container mx-auto px-4 py-2">
+        <h1 class="text-xl font-bold text-white">&nbsp;</h1>
+      </div>
+      <div class="container mx-auto px-4">
+        <h1 class="text-xl text-white font-bold">
+          Learn more about how it works in our Help guide, including category overviews and definitions.
+        </h1>
+      </div>
+    </form>
+  </section>
+
+  <div class="container mx-auto px-4 flex flex-row justify-center py-3">
+    <div class="basis-64 flex items-center">
+      <img src="/images/data-01.svg" class="justify-center" style="max-height: 58px" alt="Total indicators" />
+      <span>Total Count:{totalCount}</span>
+    </div>
+    <div class="basis-64 flex items-center">
+      <img src="/images/data-02.svg" class="justify-center" style="max-height: 58px" alt="Categories" />
+      <span>Category Count:{categoryCount}</span>
+    </div>
+  </div>
+
+  <div id="divChart" style="width: 100%; height: 480px"></div>
+</Layout>
+
+<script define:vars={{ chartData }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const chartDom = document.getElementById('divChart');
+    if (chartDom && window.echarts) {
+      const myChart = echarts.init(chartDom, 'light');
+
+      const option = {
+        title: { x: 'center' },
+        tooltip: {
+          trigger: 'item',
+          formatter: '{b} : {c} ({d}%)'
+        },
+        legend: {
+          orient: 'vertical',
+          x: '60%',
+          y: '1%',
+          data: chartData,
+          formatter: (name) => {
+            const cat = chartData.find(c => c.name === name);
+            return cat ? `${name}: ${cat.desc}` : name;
+          }
+        },
+        calculable: true,
+        series: [{
+          name: 'Data',
+          type: 'pie',
+          radius: '70%',
+          center: ['35%', '60%'],
+          data: chartData.map(c => ({ value: c.value, name: c.name }))
+        }]
+      };
+
+      myChart.setOption(option, true);
+    }
+  });
+</script>
+
+<style>
+  .search-box {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .search-box:focus-within {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories } from '../../data/categories';
+---
+
+<Layout title="Indicator Search">
+  <main class="container mx-auto px-10 py-8 bg-gray-100">
+    <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
+      <h2 class="text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer underline" onclick="window.open('/Home/HelpHome', '_blank');">1-Home Page Overview</h2>
+      <h2 class="text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer underline" onclick="window.open('/Home/HelpSearch', '_blank');">2-Search Page</h2>
+      <h2 class="text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer underline" onclick="window.open('/Home/HelpGallery', '_blank');">3-Gallery Page</h2>
+      <h2 class="text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer underline" onclick="window.open('/Home/HelpFAQ', '_blank');">4-Frequently Asked Questions (FAQ)</h2>
+    </article>
+    <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
+      {categories.map((cat, index) => (
+        <>
+          {index > 0 && <hr class="py-2" />}
+          <span class="text-xl font-semibold text-blue-600 mb-2">{cat.code}</span>
+          <span class="text-gray-600 mb-2 ml-2">{cat.name}</span>
+          <div class="flex items-center text-sm text-gray-500">
+            <span class="mr-4">{cat.description}</span>
+          </div>
+        </>
+      ))}
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .result-card {
+    transition: transform 0.2s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

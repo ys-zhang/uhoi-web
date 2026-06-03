@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Indicator Search">
+  <main class="container mx-auto px-10 py-8 bg-gray-100">
+    <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
+      <h2 class="text-xl font-semibold text-blue-600 mb-2">Gallery Page</h2>
+      <hr />
+      <p class="text-gray-600 mb-2">&nbsp;&nbsp;&nbsp;&nbsp;The Gallery page offers a curated overview of the indicator sources used to develop and standardize the UHOI codes in this database.</p>
+      <p class="text-gray-600 mb-2">&nbsp;&nbsp;&nbsp;&nbsp;This section functions as a reference library, presenting the major biomedical resources—such as the International Human Phenome Project (Phase I)—that have contributed to the definitions and structure of the UHOI coding system. Each referenced source includes a brief description and an explanation of its relevance to UHOI.</p>
+
+      <p class="text-black-600 mb-2">International Human Phenome Project (Phase l)</p>
+      <p class="text-gray-600 mb-2 px-4">The International Human Phenome Project (IHPP) is a global initiative that aims to map the human phenome atlas, revealing the associations and regulatory mechanisms among genes, phenotypes, and the environment to advance life sciences and biomedical research. In 2021, the IHPP Chinese team released the inaugural Shanghai Core Cohort data - enabling the development of the world's first human phenome atlas - which provided essential foundation for constructing the UHOI's Physical and Functional Phenome Concept Set (PCS).</p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .result-card {
+    transition: transform 0.2s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

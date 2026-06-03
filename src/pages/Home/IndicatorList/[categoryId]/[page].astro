@@ -1,0 +1,161 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { getCategoryById, categories } from '../../../../data/categories';
+
+export function getStaticPaths() {
+  const itemsPerPage = 10;
+  const paths = [];
+
+  for (const cat of categories) {
+    const totalPages = Math.ceil(cat.count / itemsPerPage);
+    for (let page = 1; page <= totalPages; page++) {
+      paths.push({
+        params: { categoryId: cat.id.toString(), page: page.toString() },
+        props: { category: cat, currentPage: page, totalPages }
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { categoryId, page } = Astro.params;
+const { category, currentPage, totalPages } = Astro.props;
+
+const itemsPerPage = 10;
+const startIdx = (currentPage - 1) * itemsPerPage;
+const endIdx = Math.min(startIdx + itemsPerPage, category.count);
+
+// Mock data - in real app this would come from API/database
+const mockIndicators = Array.from({ length: category.count }, (_, i) => ({
+  ihppId: `IHPP010103.${(category.id * 10000 + i + 1).toString()}.1`,
+  term: `Indicator_${category.code}_${(i + 1).toString().padStart(5, '0')}`,
+  id: category.id * 10000 + i + 1
+}));
+
+const pageIndicators = mockIndicators.slice(startIdx, endIdx);
+
+// Generate page numbers for pagination
+const pageNumbers = [];
+const maxVisiblePages = 5;
+let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+if (endPage - startPage < maxVisiblePages - 1) {
+  startPage = Math.max(1, endPage - maxVisiblePages + 1);
+}
+for (let i = startPage; i <= endPage; i++) {
+  pageNumbers.push(i);
+}
+---
+
+<Layout title={`Indicator Search - ${category.code}`}>
+  <main class="container mx-auto px-4 py-8">
+    <table class="w-full">
+      <tr>
+        <td class="w-1/2 align-top">
+          <section class="search-results flex justify-center">
+            <div class="table border-collapse table-auto w-full text-sm">
+              <div class="table-header-group">
+                <div class="table-row">
+                  <div class="table-cell border-b font-medium p-4 pl-8 pt-0 pb-3 text-slate-400 text-left">IHPPId</div>
+                  <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-400 text-left">Term</div>
+                </div>
+              </div>
+              <div class="table-row-group bg-white" id="tableEle">
+                {pageIndicators.map((indicator, idx) => (
+                  <div
+                    class="table-row hover:bg-gray-200 hover:cursor-pointer"
+                    onclick={`_loadIt(this, ${indicator.id})`}
+                    data-idx={idx}
+                  >
+                    <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{indicator.ihppId}</div>
+                    <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{indicator.term}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <nav class="flex justify-center mt-8">
+            <ul class="flex space-x-2 flex-wrap">
+              <li>
+                <a href={`/Home/IndicatorList/${category.id}/1`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="First page">|&lt;</a>
+              </li>
+              {pageNumbers.map(num => (
+                <li>
+                  {num === currentPage ? (
+                    <span class="px-4 py-2 bg-blue-600 text-white rounded">{num}</span>
+                  ) : (
+                    <a href={`/Home/IndicatorList/${category.id}/${num}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded">{num}</a>
+                  )}
+                </li>
+              ))}
+              <li>
+                <a href={`/Home/IndicatorList/${category.id}/${totalPages}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="Last page">&gt;|</a>
+              </li>
+            </ul>
+          </nav>
+        </td>
+        <td class="align-top w-1/2" id="eleDetail">
+          <div class="p-4 text-gray-400">Click on a row to view details</div>
+        </td>
+      </tr>
+    </table>
+  </main>
+</Layout>
+
+<script define:vars={{ pageIndicators }}>
+  let curEle = null;
+
+  function _loadIt(ele, id) {
+    if (curEle !== null) {
+      curEle.style.backgroundColor = '';
+    }
+    curEle = ele;
+    ele.style.backgroundColor = '#ddd';
+
+    const indicator = pageIndicators.find(ind => ind.id === id);
+    if (indicator) {
+      const detailEle = document.getElementById('eleDetail');
+      if (detailEle) {
+        detailEle.innerHTML = `
+          <section class="search-results bg-gray-200 p-4">
+            <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
+              <h2 class="text-xl font-semibold text-blue-600 mb-2">
+                <a href="#">Indicator Detail</a>
+              </h2>
+              <p class="text-gray-600 mb-2">UHOI: HGNC_29027.DM_00000000000000/${indicator.ihppId}</p>
+              <p class="text-gray-600 mb-2"><b>Concept Category:</b>${indicator.term.split('_')[1]}</p>
+              <p class="text-gray-600 mb-2"><b>Concept Subcategory:</b>HGNC</p>
+              <p class="text-gray-600 mb-2"><b>Term:</b>${indicator.term}</p>
+              <p class="text-gray-600 mb-2"><b>Description:</b>This CDE has multiple normalization methods, and its corresponding data using methods: Count and log2 FPKM.</p>
+              <p class="text-gray-600 mb-2"><b>Measurement Code:</b>00000000000000</p>
+              <p class="text-gray-600 mb-2"><b>Type:</b></p>
+              <p class="text-gray-600 mb-2"><b>Unit:</b></p>
+              <p class="text-gray-600 mb-2"><b>Logic ID:</b>${indicator.ihppId}</p>
+              <p class="text-gray-600 mb-2"><b>VariableID:</b>HPD${String(indicator.id).padStart(12, '0')}.1_00100</p>
+            </article>
+          </section>
+        `;
+      }
+    }
+  }
+
+  // Auto-select first row on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const firstRow = document.querySelector('#tableEle .table-row');
+    if (firstRow) {
+      firstRow.click();
+    }
+  });
+</script>
+
+<style>
+  .result-card {
+    transition: transform 0.2s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

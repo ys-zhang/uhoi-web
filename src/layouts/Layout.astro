@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  headerTitle?: string;
+  showNav?: boolean;
+}
+
+const { title, headerTitle = "Indicator Search ", showNav = true } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UHOI Server - Uniform Human Biological Data Object Identifier">
+  <title>{title}</title>
+  <script is:inline src="https://cdn.tailwindcss.com"></script>
+  <script is:inline src="/Scripts/echarts.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-[#1976d2] text-white py-4">
+    <div class="container mx-auto px-4">
+      <h1 class="text-2xl font-bold">{headerTitle}</h1>
+    </div>
+  </header>
+
+  {showNav && (
+    <nav class="bg-[#90caf9] text-white py-4">
+      <div class="container mx-auto px-4 flex flex-row">
+        <div class="basis-20 text-1xl font-bold"><a href="/">Home</a></div>
+        <div class="basis-20 text-1xl font-bold"><a href="/Home/Search">Search</a></div>
+        <div class="basis-20 text-1xl font-bold"><a href="/Home/Gallery">Gallery</a></div>
+        <div class="basis-20 text-1xl font-bold"><a href="/Home/Help">Help</a></div>
+      </div>
+    </nav>
+  )}
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="max-w-full mx-auto flex flex-row justify-center py-4">
+    <a target="_blank" rel="noopener noreferrer" href="https://beian.miit.gov.cn/#/Integrated/index">
+      沪ICP备2024059073号-2
+    </a>
+  </footer>
+</body>
+</html>

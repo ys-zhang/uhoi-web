@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, getCategoriesSortedByCount } from '../../data/categories';
+
+const sortedCategories = getCategoriesSortedByCount();
+---
+
+<Layout title="Indicator Search">
+  <main class="container mx-auto px-4 py-8">
+    <div class="columns-2 gap-4">
+      <div class="mb-4 h-fit break-inside-avoid rounded-xl p-6 bg-white shadow-lg hover:shadow-xl transition cursor-pointer" onclick="gotoDetail()">
+        <h2 class="text-xl font-semibold text-blue-600 mb-2">International Human Phenome Project (Phase l)</h2>
+        <p class="text-gray-600 mb-2">The International Human Phenome Project (IHPP) is a global initiative that aims to map the human phenome atlas, revealing the associations and regulatory mechanisms among genes, phenotypes, and the environment to advance life sciences and biomedical research. In 2021, the IHPP Chinese team released the inaugural Shanghai Core Cohort data - enabling the development of the world's first human phenome atlas - which provided essential foundation for constructing the UHOI's Physical and Functional Phenome Concept Set (PCS).</p>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  function gotoDetail() {
+    window.open('/Home/GalleryDetail', '_blank');
+  }
+</script>
