@@ -1,0 +1,66 @@
+---
+export interface Props {
+  searchPlaceholder?: string;
+  searchAction?: string;
+  searchValue?: string;
+}
+
+const {
+  searchPlaceholder = "input search content ...",
+  searchAction = "/Home/Search",
+  searchValue = ""
+} = Astro.props;
+---
+
+<section class="max-w-full mx-auto mb-6 bg-[#0d47a1]">
+  <form action={searchAction} class="search-box rounded-lg p-4" aria-label="Search form">
+    <div class="container mx-auto px-4">
+      <p class="text-xl text-white font-bold">
+        UHOI Server provides unified search and navigation across Indicator Name—Meaning group code—UHOI,
+        aggregating key metadata including unique concepts, dimensional units, provenance, and logic domain
+        to support feature matching, standardization, and method reuse, with continuous expansion for research
+        and applications.
+      </p>
+    </div>
+    <div class="container mx-auto px-4 py-2">
+      <p class="text-xl font-bold text-white">&nbsp;</p>
+    </div>
+    <div class="flex items-center border-0 border-white rounded-full px-6 py-2 bg-white">
+      <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <label for="search-input" class="sr-only">Search indicators</label>
+      <input
+        id="search-input"
+        type="search"
+        name="SearchContent"
+        class="w-full outline-none text-gray-800"
+        placeholder={searchPlaceholder}
+        value={searchValue}
+        aria-label="Search indicators by name or UHOI code"
+      />
+      <button type="submit" class="bg-[#1e88e5] text-white px-6 py-1 rounded-full hover:bg-blue-700 transition">
+        Search
+      </button>
+    </div>
+    <div class="container mx-auto px-4 py-2">
+      <p class="text-xl font-bold text-white">&nbsp;</p>
+    </div>
+    <div class="container mx-auto px-4">
+      <p class="text-xl text-white font-bold">
+        Learn more about how it works in our Help guide, including category overviews and definitions.
+      </p>
+    </div>
+  </form>
+</section>
+
+<style>
+  .search-box {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .search-box:focus-within {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+</style>

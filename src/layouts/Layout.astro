@@ -26,17 +26,17 @@ const { title, headerTitle = "Indicator Search ", showNav = true } = Astro.props
   </header>
 
   {showNav && (
-    <nav class="bg-[#90caf9] text-white py-4">
+    <nav class="bg-[#90caf9] text-white py-4" aria-label="Main navigation">
       <div class="container mx-auto px-4 flex flex-row">
-        <div class="basis-20 text-1xl font-bold"><a href="/">Home</a></div>
-        <div class="basis-20 text-1xl font-bold"><a href="/Home/Search">Search</a></div>
-        <div class="basis-20 text-1xl font-bold"><a href="/Home/Gallery">Gallery</a></div>
-        <div class="basis-20 text-1xl font-bold"><a href="/Home/Help">Help</a></div>
+        <a href="/" class="basis-20 text-1xl font-bold">Home</a>
+        <a href="/Home/Search" class="basis-20 text-1xl font-bold">Search</a>
+        <a href="/Home/Gallery" class="basis-20 text-1xl font-bold">Gallery</a>
+        <a href="/Home/Help" class="basis-20 text-1xl font-bold">Help</a>
       </div>
     </nav>
   )}
 
-  <main>
+  <main class="container mx-auto px-4 py-8">
     <slot />
   </main>
 

@@ -1,44 +1,31 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HelpContent from '../../components/HelpContent.astro';
 ---
 
 <Layout title="Indicator Search">
-  <main class="container mx-auto px-10 py-8 bg-gray-100">
-    <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
-      <h2 class="text-xl font-semibold text-blue-600 mb-2">Home Page Overview</h2>
-      <hr />
-      <p class="text-gray-600 mb-2">&nbsp;&nbsp;&nbsp;&nbsp;Welcome to the UHOI (Uniform Human Biological Data Object Identifier) homepage. This is your starting point for exploring the database. You can begin your search in two primary ways using the search bar at the top of the page.</p>
+  <HelpContent title="Home Page Overview">
+    <p class="mb-2">&nbsp;&nbsp;&nbsp;&nbsp;Welcome to the UHOI (Uniform Human Biological Data Object Identifier) homepage. This is your starting point for exploring the database. You can begin your search in two primary ways using the search bar at the top of the page.</p>
 
-      <p class="text-black-600 mb-2">1.1 Search for UHOI Codes</p>
-      <p class="text-gray-600 mb-2 px-4">The search function is flexible and accepts different types of input:</p>
-      <ul class="text-gray-600 mb-2 px-8">
-        <li><b>•</b> By Common Name: Enter the common or full name of a biomedical indicator (e.g., blood pressure, Methionine).</li>
-        <li><b>•</b> By UHOI Identifier: Enter a specific UHOI identifier code.</li>
-      </ul>
-      <p class="text-gray-600 mb-2 px-4">The system will return all relevant entries matching your query, allowing for quick access to the records you need.</p>
+    <p class="font-semibold mb-2">1.1 Search for UHOI Codes</p>
+    <p class="mb-2 px-4">The search function is flexible and accepts different types of input:</p>
+    <ul class="mb-2 px-8">
+      <li><span class="font-bold">&#8226;</span> By Common Name: Enter the common or full name of a biomedical indicator (e.g., blood pressure, Methionine).</li>
+      <li><span class="font-bold">&#8226;</span> By UHOI Identifier: Enter a specific UHOI identifier code.</li>
+    </ul>
+    <p class="mb-2 px-4">The system will return all relevant entries matching your query, allowing for quick access to the records you need.</p>
 
-      <p class="text-black-600 mb-2">1.2 Interactive UHOI Category Pie Chart</p>
-      <p class="text-gray-600 mb-2 px-4">This chart provides a visual overview of how UHOI codes are distributed across different categories.</p>
-      <p class="mb-2 px-4"><b>Key Features:</b></p>
-      <ul class="text-gray-600 mb-2 px-8">
-        <li><b>•</b> The pie chart shows the proportion of codes in each category.</li>
-        <li><b>•</b> The color-coded legend to the right allows you to control the display.</li>
-      </ul>
-      <p class="mb-2 px-4"><b>How to Interact:</b></p>
-      <ul class="text-gray-600 mb-2 px-8">
-        <li><b>•</b> Click on any color block in the legend to hide or show its corresponding category in the chart.</li>
-        <li><b>•</b> This is especially useful for focusing on smaller categories. By hiding larger segments, you can examine the composition of specialized groups in greater detail.</li>
-      </ul>
-    </article>
-  </main>
+    <p class="font-semibold mb-2">1.2 Interactive UHOI Category Pie Chart</p>
+    <p class="mb-2 px-4">This chart provides a visual overview of how UHOI codes are distributed across different categories.</p>
+    <p class="mb-2 px-4"><strong>Key Features:</strong></p>
+    <ul class="mb-2 px-8">
+      <li><span class="font-bold">&#8226;</span> The pie chart shows the proportion of codes in each category.</li>
+      <li><span class="font-bold">&#8226;</span> The color-coded legend to the right allows you to control the display.</li>
+    </ul>
+    <p class="mb-2 px-4"><strong>How to Interact:</strong></p>
+    <ul class="mb-2 px-8">
+      <li><span class="font-bold">&#8226;</span> Click on any color block in the legend to hide or show its corresponding category in the chart.</li>
+      <li><span class="font-bold">&#8226;</span> This is especially useful for focusing on smaller categories. By hiding larger segments, you can examine the composition of specialized groups in greater detail.</li>
+    </ul>
+  </HelpContent>
 </Layout>
-
-<style>
-  .result-card {
-    transition: transform 0.2s ease;
-  }
-
-  .result-card:hover {
-    transform: translateY(-2px);
-  }
-</style>

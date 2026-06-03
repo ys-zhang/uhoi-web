@@ -1,62 +1,49 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HelpContent from '../../components/HelpContent.astro';
 ---
 
 <Layout title="Indicator Search">
-  <main class="container mx-auto px-10 py-8 bg-gray-100">
-    <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
-      <h2 class="text-xl font-semibold text-blue-600 mb-2">Search Page</h2>
-      <hr />
-      <p class="text-gray-600 mb-2">&nbsp;&nbsp;&nbsp;&nbsp;The Search Page is designed for comprehensive exploration of the UHOI code database, offering two primary methods for data access: a universal search bar and a detailed category list.</p>
+  <HelpContent title="Search Page">
+    <p class="mb-2">&nbsp;&nbsp;&nbsp;&nbsp;The Search Page is designed for comprehensive exploration of the UHOI code database, offering two primary methods for data access: a universal search bar and a detailed category list.</p>
 
-      <p class="text-black-600 mb-2">2.1 Search Bar</p>
-      <p class="text-gray-600 mb-2 px-4">This page features the same search bar available on the Home page. You can search by common names of biomedical indicators or by using identifiers associated with the UHOI coding system.</p>
+    <p class="font-semibold mb-2">2.1 Search Bar</p>
+    <p class="mb-2 px-4">This page features the same search bar available on the Home page. You can search by common names of biomedical indicators or by using identifiers associated with the UHOI coding system.</p>
 
-      <p class="text-black-600 mb-2">2.2 UHOI Category List</p>
-      <p class="text-gray-600 mb-2 px-4">Located below the search bar, this section provides a complete list of all UHOI categories with more detailed information than the pie chart on the home page:</p>
-      <ul class="text-gray-600 mb-2 px-8">
-        <li><b>•</b> Full Category Names: Each category is displayed with its complete name for clear identification.</li>
-        <li><b>•</b> UHOI Code Count: The number of UHOI codes within each category is shown, providing a quick quantitative overview.</li>
-        <li><b>•</b> Direct Access: Each category name is clickable, leading to a dedicated page displaying all UHOI codes within that specific group for focused browsing.</li>
-      </ul>
-      <p class="text-gray-600 mb-2 px-4">Use this page to search for specific entries or to navigate the database systematically by category.</p>
+    <p class="font-semibold mb-2">2.2 UHOI Category List</p>
+    <p class="mb-2 px-4">Located below the search bar, this section provides a complete list of all UHOI categories with more detailed information than the pie chart on the home page:</p>
+    <ul class="mb-2 px-8">
+      <li><span class="font-bold">&#8226;</span> Full Category Names: Each category is displayed with its complete name for clear identification.</li>
+      <li><span class="font-bold">&#8226;</span> UHOI Code Count: The number of UHOI codes within each category is shown, providing a quick quantitative overview.</li>
+      <li><span class="font-bold">&#8226;</span> Direct Access: Each category name is clickable, leading to a dedicated page displaying all UHOI codes within that specific group for focused browsing.</li>
+    </ul>
+    <p class="mb-2 px-4">Use this page to search for specific entries or to navigate the database systematically by category.</p>
 
-      <p class="text-black-600 mb-2">2.3 Identifier Details Page</p>
-      <p class="text-gray-600 mb-2 px-4">The Identifier Details Page presents a comprehensive, side-by-side view of all indicators within a selected category and their corresponding standardized UHOI information.</p>
-      <p class="mb-2 px-4"><b>Page Layout</b></p>
-      <p class="text-gray-600 mb-2 px-4">The interface is organized into two main sections:</p>
+    <p class="font-semibold mb-2">2.3 Identifier Details Page</p>
+    <p class="mb-2 px-4">The Identifier Details Page presents a comprehensive, side-by-side view of all indicators within a selected category and their corresponding standardized UHOI information.</p>
+    <p class="mb-2 px-4"><strong>Page Layout</strong></p>
+    <p class="mb-2 px-4">The interface is organized into two main sections:</p>
 
-      <p class="text-black-600 mb-2 px-4">2.3.1 Indicator List (Left Panel)</p>
-      <p class="text-gray-600 mb-2 px-8">A paginated list displays all indicators belonging to the current category in a two-column format:</p>
-      <ul class="text-gray-600 mb-2 px-12">
-        <li><b>•</b> Logic ID: Shows the original source codes from contributing cohorts</li>
-        <li><b>•</b> Term: Specifies the name of each measured indicator</li>
-      </ul>
-      <p class="text-gray-600 mb-2 px-8">The list is paginated (typically 10 entries per page) for efficient browsing. Use the numbered navigation controls at the bottom to browse through all entries.</p>
+    <p class="font-semibold mb-2 px-4">2.3.1 Indicator List (Left Panel)</p>
+    <p class="mb-2 px-8">A paginated list displays all indicators belonging to the current category in a two-column format:</p>
+    <ul class="mb-2 px-12">
+      <li><span class="font-bold">&#8226;</span> Logic ID: Shows the original source codes from contributing cohorts</li>
+      <li><span class="font-bold">&#8226;</span> Term: Specifies the name of each measured indicator</li>
+    </ul>
+    <p class="mb-2 px-8">The list is paginated (typically 10 entries per page) for efficient browsing. Use the numbered navigation controls at the bottom to browse through all entries.</p>
 
-      <p class="text-black-600 mb-2 px-4">2.3.2 UHOI Detail View (Right Panel)</p>
-      <p class="text-gray-600 mb-2 px-8">Click any Term in the left panel to display its complete UHOI metadata in this section, including:</p>
-      <ul class="text-gray-600 mb-2 px-12">
-        <li><b>•</b> Full UHOI Code</li>
-        <li><b>•</b> Concept Category</li>
-        <li><b>•</b> Concept Subcategory</li>
-        <li><b>•</b> Term</li>
-        <li><b>•</b> Description</li>
-        <li><b>•</b> Measurement Code</li>
-        <li><b>•</b> Unit</li>
-        <li><b>•</b> ...and other relevant fields</li>
-      </ul>
-      <p class="text-gray-600 mb-2 px-8">This dual-panel layout enables efficient exploration, allowing quick scanning of category indicators while viewing complete standardized specifications for any selected term.</p>
-    </article>
-  </main>
+    <p class="font-semibold mb-2 px-4">2.3.2 UHOI Detail View (Right Panel)</p>
+    <p class="mb-2 px-8">Click any Term in the left panel to display its complete UHOI metadata in this section, including:</p>
+    <ul class="mb-2 px-12">
+      <li><span class="font-bold">&#8226;</span> Full UHOI Code</li>
+      <li><span class="font-bold">&#8226;</span> Concept Category</li>
+      <li><span class="font-bold">&#8226;</span> Concept Subcategory</li>
+      <li><span class="font-bold">&#8226;</span> Term</li>
+      <li><span class="font-bold">&#8226;</span> Description</li>
+      <li><span class="font-bold">&#8226;</span> Measurement Code</li>
+      <li><span class="font-bold">&#8226;</span> Unit</li>
+      <li><span class="font-bold">&#8226;</span> ...and other relevant fields</li>
+    </ul>
+    <p class="mb-2 px-8">This dual-panel layout enables efficient exploration, allowing quick scanning of category indicators while viewing complete standardized specifications for any selected term.</p>
+  </HelpContent>
 </Layout>
-
-<style>
-  .result-card {
-    transition: transform 0.2s ease;
-  }
-
-  .result-card:hover {
-    transform: translateY(-2px);
-  }
-</style>
