@@ -1,0 +1,29 @@
+---
+export const partial = true;
+
+const url = new URL(Astro.request.url);
+const ihppId = url.searchParams.get('ihppId') || '';
+const term = url.searchParams.get('term') || '';
+const id = parseInt(url.searchParams.get('id') || '0');
+
+console.log('=== indicator-detail DEBUG ===');
+console.log('Astro.url:', Astro.url.toString());
+console.log('Astro.request.url:', Astro.request.url);
+console.log('url object:', url.toString());
+console.log('url.searchParams:', url.searchParams.toString());
+console.log('parsed - ihppId:', ihppId, 'term:', term, 'id:', id);
+console.log('==============================');
+---
+
+<uhoi-indicator-detail class="w-full lg:w-1/2">
+  <span slot="uhoi">{`HGNC_29027.DM_00000000000000/${ihppId}`}</span>
+  <span slot="concept-category">{term.split('_')[1]}</span>
+  <span slot="concept-subcategory">HGNC</span>
+  <span slot="term">{term}</span>
+  <span slot="description">This CDE has multiple normalization methods, and its corresponding data using methods: Count and log2 FPKM.</span>
+  <span slot="measurement-code">00000000000000</span>
+  <span slot="type"></span>
+  <span slot="unit"></span>
+  <span slot="logic-id">{ihppId}</span>
+  <span slot="variable-id">{`HPD${String(id).padStart(12, '0')}.1_00100`}</span>
+</uhoi-indicator-detail>
