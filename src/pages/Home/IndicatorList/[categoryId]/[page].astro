@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
-import { getCategoryById, categories } from '../../../../data/categories';
+import { categories } from '../../../../data/categories';
 
 export function getStaticPaths() {
   const itemsPerPage = 10;
@@ -50,104 +50,102 @@ for (let i = startPage; i <= endPage; i++) {
 
 <Layout title={`Indicator Search - ${category.code}`}>
   <div class="container mx-auto px-4 py-8">
-    <table class="w-full">
-      <tr>
-        <td class="w-1/2 align-top">
-          <section class="search-results flex justify-center">
-            <div class="table border-collapse table-auto w-full text-sm">
-              <div class="table-header-group">
-                <div class="table-row">
-                  <div class="table-cell border-b font-medium p-4 pl-8 pt-0 pb-3 text-slate-400 text-left">IHPPId</div>
-                  <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-400 text-left">Term</div>
-                </div>
-              </div>
-              <div class="table-row-group bg-white" id="tableEle">
-                {pageIndicators.map((indicator, idx) => (
-                  <div
-                    class="table-row hover:bg-gray-200 hover:cursor-pointer"
-                    onclick={`_loadIt(this, ${indicator.id})`}
-                    data-idx={idx}
-                  >
-                    <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{indicator.ihppId}</div>
-                    <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{indicator.term}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <nav class="flex justify-center mt-8">
-            <ul class="flex space-x-2 flex-wrap">
-              <li>
-                <a href={`/Home/IndicatorList/${category.id}/1`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="First page">|&lt;</a>
-              </li>
-              {pageNumbers.map(num => (
-                <li>
-                  {num === currentPage ? (
-                    <span class="px-4 py-2 bg-blue-600 text-white rounded">{num}</span>
-                  ) : (
-                    <a href={`/Home/IndicatorList/${category.id}/${num}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded">{num}</a>
-                  )}
-                </li>
+    <div class="flex flex-col lg:flex-row gap-6">
+      <div class="w-full lg:w-1/2 space-y-4">
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b">
+                <th class="text-left font-medium text-slate-400 p-4">IHPPId</th>
+                <th class="text-left font-medium text-slate-400 p-4">Term</th>
+              </tr>
+            </thead>
+            <tbody id="tableEle">
+              {pageIndicators.map((indicator, idx) => (
+                <tr
+                  class="border-b border-slate-200 hover:bg-gray-200 cursor-pointer"
+                  data-idx={idx}
+                >
+                  <td class="p-4 text-slate-500">{indicator.ihppId}</td>
+                  <td class="p-4 text-slate-500">{indicator.term}</td>
+                </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="flex justify-center">
+          <ul class="flex space-x-2 flex-wrap">
+            <li>
+              <a href={`/Home/IndicatorList/${category.id}/1`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="First page">|&lt;</a>
+            </li>
+            {pageNumbers.map(num => (
               <li>
-                <a href={`/Home/IndicatorList/${category.id}/${totalPages}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="Last page">&gt;|</a>
+                {num === currentPage ? (
+                  <span class="px-4 py-2 bg-blue-600 text-white rounded">{num}</span>
+                ) : (
+                  <a href={`/Home/IndicatorList/${category.id}/${num}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded">{num}</a>
+                )}
               </li>
-            </ul>
-          </nav>
-        </td>
-        <td class="align-top w-1/2" id="eleDetail">
-          <div class="p-4 text-gray-400">Click on a row to view details</div>
-        </td>
-      </tr>
-    </table>
+            ))}
+            <li>
+              <a href={`/Home/IndicatorList/${category.id}/${totalPages}`} class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded" title="Last page">&gt;|</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <uhoi-indicator-detail class="w-full lg:w-1/2"></uhoi-indicator-detail>
+    </div>
   </div>
 </Layout>
+
+<script>
+  import '../../../../components/uhoi-indicator-detail';
+</script>
 
 <script define:vars={{ pageIndicators }}>
   let curEle = null;
 
-  function _loadIt(ele, id) {
+  function _loadIt(ele, indicator) {
     if (curEle !== null) {
-      curEle.style.backgroundColor = '';
+      curEle.classList.remove('bg-gray-300');
     }
     curEle = ele;
-    ele.style.backgroundColor = '#ddd';
+    ele.classList.add('bg-gray-300');
 
-    const indicator = pageIndicators.find(ind => ind.id === id);
-    if (indicator) {
-      const detailEle = document.getElementById('eleDetail');
-      if (detailEle) {
-        detailEle.innerHTML = `
-          <section class="search-results bg-gray-200 p-4">
-            <article class="result-card bg-white rounded-lg shadow-md p-6 mb-4 transition">
-              <h2 class="text-xl font-semibold text-blue-600 mb-2">
-                <a href="#">Indicator Detail</a>
-              </h2>
-              <p class="text-gray-600 mb-2">UHOI: HGNC_29027.DM_00000000000000/${indicator.ihppId}</p>
-              <p class="text-gray-600 mb-2"><b>Concept Category:</b>${indicator.term.split('_')[1]}</p>
-              <p class="text-gray-600 mb-2"><b>Concept Subcategory:</b>HGNC</p>
-              <p class="text-gray-600 mb-2"><b>Term:</b>${indicator.term}</p>
-              <p class="text-gray-600 mb-2"><b>Description:</b>This CDE has multiple normalization methods, and its corresponding data using methods: Count and log2 FPKM.</p>
-              <p class="text-gray-600 mb-2"><b>Measurement Code:</b>00000000000000</p>
-              <p class="text-gray-600 mb-2"><b>Type:</b></p>
-              <p class="text-gray-600 mb-2"><b>Unit:</b></p>
-              <p class="text-gray-600 mb-2"><b>Logic ID:</b>${indicator.ihppId}</p>
-              <p class="text-gray-600 mb-2"><b>VariableID:</b>HPD${String(indicator.id).padStart(12, '0')}.1_00100</p>
-            </article>
-          </section>
-        `;
-      }
+    const detailEle = document.querySelector('uhoi-indicator-detail');
+    if (detailEle) {
+      detailEle.empty = false;
+      detailEle.innerHTML = `
+        <span slot="uhoi">HGNC_29027.DM_00000000000000/${indicator.ihppId}</span>
+        <span slot="concept-category">${indicator.term.split('_')[1]}</span>
+        <span slot="concept-subcategory">HGNC</span>
+        <span slot="term">${indicator.term}</span>
+        <span slot="description">This CDE has multiple normalization methods, and its corresponding data using methods: Count and log2 FPKM.</span>
+        <span slot="measurement-code">00000000000000</span>
+        <span slot="type"></span>
+        <span slot="unit"></span>
+        <span slot="logic-id">${indicator.ihppId}</span>
+        <span slot="variable-id">HPD${String(indicator.id).padStart(12, '0')}.1_00100</span>
+      `;
     }
   }
 
-  // Auto-select first row on page load
-  document.addEventListener('DOMContentLoaded', () => {
-    const firstRow = document.querySelector('#tableEle .table-row');
-    if (firstRow) {
-      firstRow.click();
-    }
+  document.querySelectorAll('#tableEle tr').forEach(row => {
+    row.addEventListener('click', (e) => {
+      const target = e.currentTarget;
+      const indicator = pageIndicators[parseInt(target.dataset.idx || '0')];
+      if (indicator) {
+        _loadIt(target, indicator);
+      }
+    });
   });
+
+  const firstRow = document.querySelector('#tableEle tr');
+  if (firstRow) {
+    firstRow.click();
+  }
 </script>
 
 <style>
