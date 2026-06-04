@@ -1,18 +1,17 @@
 ---
-export const partial = true;
+import { indicators } from '../../../data/indicators';
 
-const url = new URL(Astro.request.url);
-const ihppId = url.searchParams.get('ihppId') || '';
-const term = url.searchParams.get('term') || '';
-const id = parseInt(url.searchParams.get('id') || '0');
+export const prerender = true;
 
-console.log('=== indicator-detail DEBUG ===');
-console.log('Astro.url:', Astro.url.toString());
-console.log('Astro.request.url:', Astro.request.url);
-console.log('url object:', url.toString());
-console.log('url.searchParams:', url.searchParams.toString());
-console.log('parsed - ihppId:', ihppId, 'term:', term, 'id:', id);
-console.log('==============================');
+export function getStaticPaths() {
+  return indicators.map(ind => ({
+    params: { indicatorId: ind.id.toString() },
+    props: { indicator: ind }
+  }));
+}
+
+const { indicator } = Astro.props;
+const { ihppId, term, id } = indicator;
 ---
 
 <uhoi-indicator-detail class="w-full lg:w-1/2">

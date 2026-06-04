@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
 import { categories } from '../../../../data/categories';
+import { getIndicatorsByCategoryId } from '../../../../data/indicators';
 
 export const prerender = true;
 
@@ -9,7 +10,8 @@ export function getStaticPaths() {
   const paths = [];
 
   for (const cat of categories) {
-    const totalPages = Math.ceil(cat.count / itemsPerPage);
+    const catIndicators = getIndicatorsByCategoryId(cat.id);
+    const totalPages = Math.ceil(catIndicators.length / itemsPerPage);
     for (let page = 1; page <= totalPages; page++) {
       paths.push({
         params: { categoryId: cat.id.toString(), page: page.toString() },
@@ -25,17 +27,10 @@ const { categoryId, page } = Astro.params;
 const { category, currentPage, totalPages } = Astro.props;
 
 const itemsPerPage = 10;
+const allIndicators = getIndicatorsByCategoryId(category.id);
 const startIdx = (currentPage - 1) * itemsPerPage;
-const endIdx = Math.min(startIdx + itemsPerPage, category.count);
-
-// Mock data - in real app this would come from API/database
-const mockIndicators = Array.from({ length: category.count }, (_, i) => ({
-  ihppId: `IHPP010103.${(category.id * 10000 + i + 1).toString()}.1`,
-  term: `Indicator_${category.code}_${(i + 1).toString().padStart(5, '0')}`,
-  id: category.id * 10000 + i + 1
-}));
-
-const pageIndicators = mockIndicators.slice(startIdx, endIdx);
+const endIdx = Math.min(startIdx + itemsPerPage, allIndicators.length);
+const pageIndicators = allIndicators.slice(startIdx, endIdx);
 
 // Generate page numbers for pagination
 const pageNumbers = [];
@@ -67,7 +62,7 @@ for (let i = startPage; i <= endPage; i++) {
                 <tr
                   class="border-b border-slate-200 hover:bg-gray-200 cursor-pointer"
                   data-idx={idx}
-                  hx-get={`/partial/indicator-detail?ihppId=${indicator.ihppId}&term=${indicator.term}&id=${indicator.id}`}
+                  hx-get={`/partial/indicator-detail/${indicator.id}/`}
                   hx-target="uhoi-indicator-detail"
                   hx-swap="outerHTML"
                 >
