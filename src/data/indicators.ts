@@ -9,10 +9,8 @@ export interface Indicator {
   categoryId: number;
 }
 
-export { getCategoryById };
-
 // Private helper to generate indicators for a category
-function _generateIndicatorsForCategory(categoryId: number): Indicator[] {
+function generateIndicatorsForCategory(categoryId: number): Indicator[] {
   const MAX_INDICATORS_PER_CATEGORY = 20;
   return Array.from({ length: MAX_INDICATORS_PER_CATEGORY }, (_, i) => ({
     id: categoryId * 10000 + i + 1,
@@ -23,12 +21,9 @@ function _generateIndicatorsForCategory(categoryId: number): Indicator[] {
 }
 
 // Pre-generate all indicators - generated once at module load time
-const _allIndicators: Indicator[] = categories.flatMap(cat =>
-  _generateIndicatorsForCategory(cat.id)
+export const indicators: Indicator[] = categories.flatMap(cat =>
+  generateIndicatorsForCategory(cat.id)
 );
-
-// Public constant - indicators are pre-generated and immutable
-export const indicators: Indicator[] = _allIndicators;
 
 // Query helpers
 export function getIndicatorsByCategoryId(categoryId: number): Indicator[] {
