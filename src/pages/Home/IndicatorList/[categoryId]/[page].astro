@@ -1,21 +1,23 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
-import { categories } from '../../../../data/categories';
-import { getIndicatorsByCategoryId } from '../../../../data/indicators';
+import { getAllUhoiCategories, getTermsByCategory } from '../../../../data/uhoi';
 
 export const prerender = true;
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
   const itemsPerPage = 10;
   const paths = [];
 
-  for (const cat of categories) {
-    const catIndicators = getIndicatorsByCategoryId(cat.id);
-    const totalPages = Math.ceil(catIndicators.length / itemsPerPage);
+  // Fetch all categories at build time
+  const cats = await getAllUhoiCategories();
+
+  for (const cat of Object.values(cats)) {
+    const terms = await getTermsByCategory(cat.mpsRef, true); // include subcategories
+    const totalPages = Math.max(1, Math.ceil(terms.length / itemsPerPage));
     for (let page = 1; page <= totalPages; page++) {
       paths.push({
-        params: { categoryId: cat.id.toString(), page: page.toString() },
-        props: { category: cat, currentPage: page, totalPages }
+        params: { categoryId: cat.uhoiCode, page: page.toString() },
+        props: { category: cat, currentPage: page, totalPages, itemsPerPage }
       });
     }
   }
@@ -23,25 +25,31 @@ export function getStaticPaths() {
   return paths;
 }
 
-const { category, currentPage, totalPages } = Astro.props;
+const { category, currentPage, totalPages, itemsPerPage } = Astro.props;
 
-const itemsPerPage = 10;
-const allIndicators = getIndicatorsByCategoryId(category.id);
+// Get terms for this category (include subcategories)
+const allTerms = await getTermsByCategory(category.mpsRef, true);
 const startIdx = (currentPage - 1) * itemsPerPage;
-const endIdx = Math.min(startIdx + itemsPerPage, allIndicators.length);
-const pageIndicators = allIndicators.slice(startIdx, endIdx);
+const endIdx = Math.min(startIdx + itemsPerPage, allTerms.length);
+const pageTerms = allTerms.slice(startIdx, endIdx);
 
+// Transform to expected format for component
+const indicators = pageTerms.map(term => ({
+  id: term.id,
+  ihppId: term.uhoiCode,
+  term: term.term
+}));
 ---
 
-<Layout title={`Indicator Search - ${category.code}`}>
+<Layout title={`Indicator Search - ${category.uhoiCode}`}>
   <div class="flex flex-col lg:flex-row gap-6">
     <uhoi-indicator-list
       id="indicator-list"
       class="w-full lg:w-1/2"
-      indicators={JSON.stringify(pageIndicators)}
+      indicators={JSON.stringify(indicators)}
       current-page={currentPage}
       total-pages={totalPages}
-      category-id={category.id}
+      category-id={category.mpsRef}
     ></uhoi-indicator-list>
 
     <uhoi-indicator-detail id="indicator-detail" class="w-full lg:w-1/2"></uhoi-indicator-detail>

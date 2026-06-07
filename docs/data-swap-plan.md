@@ -116,10 +116,18 @@ Mapping:
 
 ### Phase 3: Update IndicatorList Pages
 
-1. Replace static `getStaticPaths()` with runtime pagination
-2. Use `getTermsByCategory(categoryMpsRef)` instead of `getIndicatorsByCategoryId`
-3. Transform UHOI terms to match `Indicator` interface expected by Lit component
-4. Update `uhoi-indicator-list.ts` props or create adapter
+1. Rename route: `[categoryId]` → `[uhoiCode]`
+2. Update `getStaticPaths()` to fetch from `getAllUhoiCategories()`
+3. Get category terms using `getTermsByCategory(cat.mpsRef)`
+4. Create `uhoi-term-list.ts` (new Lit component, DO NOT modify existing)
+   - Display: uhoiCode, term
+5. Create `uhoi-term-detail.ts` (new Lit component, data-driven via properties)
+6. Update template to use new components
+7. Create partial page: `/partial/term-detail/[id].astro` for htmx
+
+**Term List Columns:**
+- UHOI Code (uhoiCode)
+- Term (term)
 
 ### Phase 4: Cleanup
 
