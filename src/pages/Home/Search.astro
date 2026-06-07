@@ -1,9 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SearchHeader from '../../components/SearchHeader.astro';
-import { categories } from '../../data/categories';
+import { getAllUhoiCategories, countTermsInCategory, type UhoiCategoryWithTerms } from '../../data/uhoi';
 
 const searchContent = Astro.url.searchParams.get('SearchContent') || '';
+const cats = await getAllUhoiCategories();
+const categoryList: UhoiCategoryWithTerms[] = Object.values(cats).sort((a, b) =>
+  countTermsInCategory(b) - countTermsInCategory(a)
+);
 ---
 
 <Layout title="Indicator Search">
@@ -19,11 +23,11 @@ const searchContent = Astro.url.searchParams.get('SearchContent') || '';
         </div>
       </div>
       <div class="table-row-group bg-white">
-        {categories.map((cat) => (
-          <a href={`/Home/IndicatorList/${cat.id}/1`} class="table-row hover:bg-gray-200 cursor-pointer" aria-label={`View ${cat.name} indicators`}>
-            <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.code}</div>
+        {categoryList.map((cat) => (
+          <a href={`/Home/IndicatorList/${cat.uhoiCode}/1`} class="table-row hover:bg-gray-200 cursor-pointer" aria-label={`View ${cat.name} indicators`}>
+            <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.uhoiCode}</div>
             <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.name}</div>
-            <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{cat.count}</div>
+            <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{countTermsInCategory(cat)}</div>
           </a>
         ))}
       </div>

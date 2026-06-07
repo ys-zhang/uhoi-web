@@ -106,9 +106,13 @@ Mapping:
 
 ### Phase 2: Update Search.astro (Homepage)
 
-1. Import `getAllUhoiCategories()` from `uhoi.ts`
-2. Replace `categories` import with async data fetch
-3. Update template: `cat.code` → `cat.uhoiCode`, `cat.id` → `cat.id` or `cat.mpsRef`
+1. Import `getAllUhoiCategories`, `countTermsInCategory` from `uhoi.ts`
+2. Fetch data: `const cats = await getAllUhoiCategories()`
+3. Convert to array: `Object.values(cats)` for iteration
+4. Sort by count: descending using `countTermsInCategory(cat)`
+5. Update template: `cat.code` → `cat.uhoiCode`
+6. Update links: `/Home/IndicatorList/${cat.uhoiCode}/1`
+7. Display count using `countTermsInCategory(cat)`
 
 ### Phase 3: Update IndicatorList Pages
 
