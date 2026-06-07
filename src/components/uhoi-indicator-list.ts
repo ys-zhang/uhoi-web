@@ -3,7 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 import { LitHtmxElement } from "./LitHtmxElement";
 
 interface Indicator {
-  id: number;
+  id: number | string;
   ihppId: string;
   term: string;
 }
@@ -17,7 +17,8 @@ export class UhoiIndicatorList extends LitHtmxElement {
   @property({ type: Array }) indicators: Indicator[] = [];
   @property({ type: Number, attribute: 'current-page' }) currentPage = 1;
   @property({ type: Number, attribute: 'total-pages' }) totalPages = 1;
-  @property({ type: Number, attribute: 'category-id' }) categoryId = 0;
+  @property({ type: String, attribute: 'detail-url-prefix' }) detailUrlPrefix = "";
+  @property({ type: String, attribute: 'page-url-prefix' }) pageUrlPrefix = "";
 
   static styles = css`
     :host {
@@ -131,10 +132,13 @@ export class UhoiIndicatorList extends LitHtmxElement {
             </tr>
          </thead>
            <tbody id="tableEle">
-            ${this.indicators.map((indicator) => html`
+            ${this.indicators.map(
+      (indicator) => {
+        const hxGetUrl = (typeof indicator.id === 'string') ? `${this.detailUrlPrefix}/${btoa(indicator.id)}` : `${this.detailUrlPrefix}/${indicator.id}`;
+        return html`
               <tr
                 data-indicator-id="${indicator.id}"
-                hx-get="/partial/indicator-detail/${indicator.id}"
+                hx-get="${hxGetUrl}"
                 hx-trigger="click"
                 hx-target="global uhoi-indicator-detail"
                 hx-swap="outerHTML"
@@ -142,7 +146,8 @@ export class UhoiIndicatorList extends LitHtmxElement {
                 <td>${indicator.ihppId}</td>
                 <td>${indicator.term}</td>
               </tr>
-            `)}
+            `}
+    )}
           </tbody>
         </table>
       </div>
@@ -169,7 +174,7 @@ export class UhoiIndicatorList extends LitHtmxElement {
   }
 
   private buildPageUrl(page: number): string {
-    return `/Home/IndicatorList/${this.categoryId}/${page}`;
+    return `${this.pageUrlPrefix}/${page}`;
   }
 }
 

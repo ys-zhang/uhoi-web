@@ -42,6 +42,8 @@ const pageIndicators = allIndicators.slice(startIdx, endIdx);
       current-page={currentPage}
       total-pages={totalPages}
       category-id={category.id}
+      detail-url-prefix="/partial/indicator-detail"
+      page-url-prefix={`/Home/IndicatorList/${category.id}`}
     ></uhoi-indicator-list>
 
     <uhoi-indicator-detail id="indicator-detail" class="w-full lg:w-1/2"></uhoi-indicator-detail>

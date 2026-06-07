@@ -16,7 +16,7 @@ export async function getStaticPaths() {
     const totalPages = Math.max(1, Math.ceil(terms.length / itemsPerPage));
     for (let page = 1; page <= totalPages; page++) {
       paths.push({
-        params: { categoryId: cat.uhoiCode, page: page.toString() },
+        params: { categoryId: btoa(cat.uhoiCode), page: page.toString() },
         props: { category: cat, currentPage: page, totalPages, itemsPerPage }
       });
     }
@@ -50,6 +50,8 @@ const indicators = pageTerms.map(term => ({
       current-page={currentPage}
       total-pages={totalPages}
       category-id={category.mpsRef}
+      detail-url-prefix="/partial/term-detail"
+      page-url-prefix={`/Home/IndicatorList/${btoa(category.uhoiCode)}`}
     ></uhoi-indicator-list>
 
     <uhoi-indicator-detail id="indicator-detail" class="w-full lg:w-1/2"></uhoi-indicator-detail>

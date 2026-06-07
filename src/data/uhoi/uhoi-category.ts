@@ -1,9 +1,9 @@
 import z from "astro/zod";
-import type { mps_ref, uhoi_code } from "./commons";
+import type { mps_ref } from "./commons";
 
 export const UhoiCategorySchema = z.object({
   mpsRef: z.string(),
-  uhoiCode: z.string(),
+  uhoiCode: z.string(),  // there might be slashes in the code, so we base64 encode it before use it in URL 
   description: z.string().default(""),
   name: z.string(),
   parentMpsRef: z.string().optional(),

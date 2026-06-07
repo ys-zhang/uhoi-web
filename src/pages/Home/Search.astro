@@ -24,7 +24,7 @@ const categoryList: UhoiCategoryWithTerms[] = Object.values(cats).sort((a, b) =>
       </div>
       <div class="table-row-group bg-white">
         {categoryList.map((cat) => (
-          <a href={`/Home/IndicatorList/${cat.uhoiCode}/1`} class="table-row hover:bg-gray-200 cursor-pointer" aria-label={`View ${cat.name} indicators`}>
+          <a href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`} class="table-row hover:bg-gray-200 cursor-pointer" aria-label={`View ${cat.name} indicators`}>
             <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.uhoiCode}</div>
             <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.name}</div>
             <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{countTermsInCategory(cat)}</div>
