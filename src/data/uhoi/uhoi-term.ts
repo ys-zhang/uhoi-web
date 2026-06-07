@@ -6,6 +6,8 @@ export const UhoiTermSchema = z.object({
   uhoiCode: z.string(),
   conceptCategory: z.string(),
   conceptSubcategory: z.string().optional(),
+  categoryMpsRef: z.string(),
+  subcategoryMpsRef: z.string().optional(),
   term: z.string(),
   description: z.string().default(""),
   measurementCode: z.string().optional(),
