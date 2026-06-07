@@ -1,4 +1,5 @@
 import z from "astro/zod";
+import type { mps_ref, uhoi_code } from "./commons";
 
 export const UhoiCategorySchema = z.object({
   mpsRef: z.string(),
@@ -13,23 +14,29 @@ export const UhoiCategorySchema = z.object({
 /// notice, subcategories do not have subcategories of their own
 export type RawUhoiCategory = z.infer<typeof UhoiCategorySchema>;
 
-export type UhoiCategory = RawUhoiCategory & { subcategories: UhoiCategory[] };
+export type UhoiCategory = RawUhoiCategory & { subcategories: { [key: mps_ref]: UhoiCategory } };
 
-export const buildUhoiCategoryTree = (rawCategories: RawUhoiCategory[]): UhoiCategory[] => {
-  const cast = (cat: RawUhoiCategory) => ({ ...cat, subcategories: [] } satisfies UhoiCategory);
+export const buildUhoiCategoryTree = (rawCategories: RawUhoiCategory[]): { [key: mps_ref]: UhoiCategory } => {
+  const cast = (cat: RawUhoiCategory) => ({ ...cat, subcategories: {} } satisfies UhoiCategory);
   const roots = rawCategories
     .filter(c => !c.parentMpsRef)
-    .map(c => ({ ...c, subcategories: c.builtinSubcategories?.map(cast) || [] }));
-  const rootsMap = new Map(roots.map(c => [c.mpsRef, c]));
+    .map(c => {
+      const subcats = c.builtinSubcategories?.map(cast) || [];
+      return {
+        ...c,
+        subcategories: Object.fromEntries(subcats.map(sub => [sub.mpsRef, sub]))
+      }
+    });
+  const cats = Object.fromEntries(roots.map(c => [c.mpsRef, c]));
 
   for (const cat of rawCategories) {
     if (!cat.parentMpsRef) continue; // already in roots
-    const parent = rootsMap.get(cat.parentMpsRef);
+    const parent = cats[cat.parentMpsRef];
     if (parent) {
-      parent.subcategories.push(cast(cat));
+      parent.subcategories[cat.mpsRef] = cast(cat);
     }
   }
-  return roots;
+  return cats;
 }
 
 
