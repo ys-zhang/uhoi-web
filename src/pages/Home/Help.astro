@@ -6,24 +6,34 @@ import { categories } from '../../data/categories';
 const sortedCategories = [...categories].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
-<Layout title="Indicator Search">
-  <HelpContent title="Help Index">
-    <a href="/Home/HelpHome" class="block text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer hover:underline">1-Home Page Overview</a>
-    <a href="/Home/HelpSearch" class="block text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer hover:underline">2-Search Page</a>
-    <a href="/Home/HelpGallery" class="block text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer hover:underline">3-Gallery Page</a>
-    <a href="/Home/HelpFAQ" class="block text-xl font-semibold text-gray-600 mb-2 hover:cursor-pointer hover:underline">4-Frequently Asked Questions (FAQ)</a>
-  </HelpContent>
+<Layout title="Help">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl mb-8 animate-fade-in-up" style="font-family: var(--font-serif); color: var(--color-primary);">
+      帮助指南
+    </h1>
 
-  <HelpContent title="UHOI Categories">
-    {sortedCategories.map((cat, index) => (
-      <>
-        {index > 0 && <hr class="py-2" />}
-        <div class="mb-2">
-          <span class="text-xl font-semibold text-blue-600">{cat.code}</span>
-          <span class="text-gray-600 ml-2">{cat.name}</span>
-          <p class="text-sm text-gray-500">{cat.description}</p>
-        </div>
-      </>
-    ))}
-  </HelpContent>
+    <div class="animate-fade-in-up delay-1">
+      <HelpContent title="使用索引">
+        <a href="/Home/HelpHome" class="block text-base font-medium mb-3" style="color: var(--color-primary);">1. 首页概览</a>
+        <a href="/Home/HelpSearch" class="block text-base font-medium mb-3" style="color: var(--color-primary);">2. 搜索页面</a>
+        <a href="/Home/HelpGallery" class="block text-base font-medium mb-3" style="color: var(--color-primary);">3. 数据来源</a>
+        <a href="/Home/HelpFAQ" class="block text-base font-medium" style="color: var(--color-primary);">4. 常见问题</a>
+      </HelpContent>
+    </div>
+
+    <div class="animate-fade-in-up delay-2">
+      <HelpContent title="UHOI 类别">
+        {sortedCategories.map((cat, index) => (
+          <div class="mb-4">
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="font-semibold" style="color: var(--color-primary);">{cat.code}</span>
+              <span style="color: var(--color-text);">{cat.name}</span>
+            </div>
+            <p class="text-sm" style="color: var(--color-text-muted);">{cat.description}</p>
+            {index < sortedCategories.length - 1 && <hr class="mt-4" style="border-color: var(--color-border);" />}
+          </div>
+        ))}
+      </HelpContent>
+    </div>
+  </div>
 </Layout>

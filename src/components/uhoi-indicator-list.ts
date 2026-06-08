@@ -26,57 +26,65 @@ export class UhoiIndicatorList extends LitHtmxElement {
     }
 
     .table-wrapper {
-      background-color: white;
-      border-radius: 0.25rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      background-color: var(--color-bg, #ffffff);
+      border: 1px solid var(--color-border, #f0f0f0);
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px var(--color-shadow, rgba(0, 0, 0, 0.04));
       overflow: hidden;
     }
 
     table {
       width: 100%;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
+      border-collapse: collapse;
     }
 
     thead tr {
-      background-color: #f9fafb;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--color-border-strong, #e5e5e5);
     }
 
     th {
       text-align: left;
       font-weight: 500;
-      color: #94a3b8;
-      padding: 1rem;
+      color: var(--color-text-muted, #9ca3af);
+      padding: 1.25rem 1.5rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     tbody tr {
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--color-border, #f0f0f0);
       cursor: pointer;
-      transition: background-color 0.15s;
+      transition: background-color 0.15s ease;
     }
 
     tbody tr:hover {
-      background-color: #e5e7eb;
+      background-color: var(--color-primary-light, #e6f0fa);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
     }
 
     tbody tr.selected {
-      background-color: #d1d5db;
+      background-color: var(--color-primary-light, #e6f0fa);
     }
 
     td {
-      padding: 1rem;
-      color: #6b7280;
+      padding: 1.25rem 1.5rem;
+      color: var(--color-text, #374151);
     }
 
     .pagination {
       display: flex;
       justify-content: center;
-      padding: 1rem 0;
+      padding: 1.5rem 0;
     }
 
     .pagination ul {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.375rem;
       flex-wrap: wrap;
       list-style: none;
       padding: 0;
@@ -87,23 +95,33 @@ export class UhoiIndicatorList extends LitHtmxElement {
     .pagination span {
       display: block;
       padding: 0.5rem 1rem;
-      border-radius: 0.25rem;
+      border-radius: 9999px;
       text-decoration: none;
       font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
     }
 
     .pagination a {
-      background-color: #f3f4f6;
-      color: #374151;
+      background-color: var(--color-bg-subtle, #fafafa);
+      color: var(--color-text, #374151);
     }
 
     .pagination a:hover {
-      background-color: #e5e7eb;
+      background-color: var(--color-primary-light, #e6f0fa);
+      color: var(--color-primary, #0066cc);
     }
 
     .pagination .current {
-      background-color: #2563eb;
+      background-color: var(--color-primary, #0066cc);
       color: white;
+    }
+
+    .page-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
     }
   `;
 
@@ -155,7 +173,12 @@ export class UhoiIndicatorList extends LitHtmxElement {
       <nav class="pagination">
         <ul>
           <li>
-            <a href="${this.buildPageUrl(1)}" title="First page">|&lt;</a>
+            <a href="${this.buildPageUrl(1)}" title="First page" class="page-nav-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="11 17 6 12 11 7"></polyline>
+                <polyline points="18 17 13 12 18 7"></polyline>
+              </svg>
+            </a>
           </li>
           ${this.getPageNumbers().map(num => html`
             <li>
@@ -166,7 +189,12 @@ export class UhoiIndicatorList extends LitHtmxElement {
             </li>
           `)}
           <li>
-            <a href="${this.buildPageUrl(this.totalPages)}" title="Last page">&gt;|</a>
+            <a href="${this.buildPageUrl(this.totalPages)}" title="Last page" class="page-nav-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="13 17 18 12 13 7"></polyline>
+                <polyline points="6 17 11 12 6 7"></polyline>
+              </svg>
+            </a>
           </li>
         </ul>
       </nav>

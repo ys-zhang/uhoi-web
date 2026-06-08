@@ -6,61 +6,53 @@ export interface Props {
 }
 
 const {
-  searchPlaceholder = "input search content ...",
+  searchPlaceholder = "搜索指标名称、UHOI 编码或含义...",
   searchAction = "/Home/Search",
   searchValue = ""
 } = Astro.props;
 ---
 
-<section class="max-w-full mx-auto mb-6 bg-[#0d47a1]">
-  <form action={searchAction} class="search-box rounded-lg p-4" aria-label="Search form">
-    <div class="container mx-auto px-4">
-      <p class="text-xl text-white font-bold">
-        UHOI Server provides unified search and navigation across Indicator Name—Meaning group code—UHOI,
-        aggregating key metadata including unique concepts, dimensional units, provenance, and logic domain
-        to support feature matching, standardization, and method reuse, with continuous expansion for research
-        and applications.
-      </p>
-    </div>
-    <div class="container mx-auto px-4 py-2">
-      <p class="text-xl font-bold text-white">&nbsp;</p>
-    </div>
-    <div class="flex items-center border-0 border-white rounded-full px-6 py-2 bg-white">
-      <svg class="w-5 h-5 text-blue-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+<section class="max-w-3xl mx-auto mb-12 animate-fade-in-up">
+  <div class="text-center mb-8">
+    <p class="text-lg leading-relaxed" style="color: var(--color-text-muted);">
+      UHOI 提供跨指标名称、编码、含义的统一检索与导航，聚合唯一概念、维度单位、出处、逻辑域等关键元数据，支持特征匹配、标准化和方法复用。
+    </p>
+  </div>
+
+  <form action={searchAction} class="card" aria-label="Search form">
+    <div class="flex items-center gap-3">
+      <!-- Search Icon -->
+      <svg class="w-5 h-5 flex-shrink-0" style="color: var(--color-text-light);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
       </svg>
-      <label for="search-input" class="sr-only">Search indicators</label>
+
+      <label for="search-input" class="sr-only">搜索指标</label>
       <input
         id="search-input"
         type="search"
         name="SearchContent"
-        class="w-full outline-none text-gray-800"
+        class="input flex-1 border-0 shadow-none p-0 m-0"
+        style="background: transparent; font-size: 1rem;"
         placeholder={searchPlaceholder}
         value={searchValue}
-        aria-label="Search indicators by name or UHOI code"
+        aria-label="按名称或 UHOI 编码搜索指标"
       />
-      <button type="submit" class="bg-[#1e88e5] text-white px-6 py-1 rounded-full hover:bg-blue-700 transition">
-        Search
+
+      <button type="submit" class="btn btn-primary flex-shrink-0">
+        搜索
       </button>
     </div>
-    <div class="container mx-auto px-4 py-2">
-      <p class="text-xl font-bold text-white">&nbsp;</p>
-    </div>
-    <div class="container mx-auto px-4">
-      <p class="text-xl text-white font-bold">
-        Learn more about how it works in our Help guide, including category overviews and definitions.
-      </p>
-    </div>
   </form>
+
+  <div class="text-center mt-6">
+    <a href="/Home/Help" class="text-sm transition-colors" style="color: var(--color-text-muted);">
+      了解更多使用帮助 <span class="mx-1">→</span>
+    </a>
+  </div>
 </section>
 
 <style>
-  .search-box {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    transition: box-shadow 0.3s ease;
-  }
-
-  .search-box:focus-within {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  .card {
+    padding: 1.25rem 1.5rem;
   }
 </style>

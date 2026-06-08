@@ -19,38 +19,62 @@ const categoryListJson = JSON.stringify(categoryList.map(cat => ({
 <Layout title="Indicator Search">
   <SearchHeader />
 
-  <section class="search-results flex justify-center py-8">
-    <div class="w-full max-w-4xl px-4">
-      <div class="mb-4">
+  <section class="search-results animate-fade-in-up delay-2">
+    <div class="w-full max-w-4xl mx-auto">
+      <div class="mb-6">
         <input
           id="category-filter"
           type="search"
-          placeholder="Filter categories..."
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="筛选类别..."
+          class="input"
         />
       </div>
-      <div class="table border-collapse table-auto w-full text-sm">
-        <div class="table-header-group">
-          <div class="table-row">
-            <div class="table-cell border-b font-medium p-4 pl-8 pt-0 pb-3 text-slate-700 text-left">Category</div>
-            <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Description</div>
-            <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Count</div>
-          </div>
-        </div>
-        <div id="category-list" class="table-row-group bg-white">
-          {categoryList.map((cat) => (
-            <a href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`} class="table-row hover:bg-gray-200 cursor-pointer category-row" data-search={`${cat.uhoiCode} ${cat.name}`.toLowerCase()}>
-              <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.uhoiCode}</div>
-              <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.name}</div>
-              <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{countTermsInCategory(cat)}</div>
-            </a>
-          ))}
-        </div>
+
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>类别编码</th>
+              <th>名称</th>
+              <th style="text-align: right;">数量</th>
+            </tr>
+          </thead>
+          <tbody id="category-list">
+            {categoryList.map((cat, index) => (
+              <a
+                href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`}
+                class="category-row animate-fade-in-up"
+                style={`animation-delay: ${0.1 + index * 0.03}s;`}
+                data-search={`${cat.uhoiCode} ${cat.name}`.toLowerCase()}
+              >
+                <tr>
+                  <td>
+                    <span class="font-medium" style="color: var(--color-primary);">{cat.uhoiCode}</span>
+                  </td>
+                  <td style="color: var(--color-text);">{cat.name}</td>
+                  <td style="text-align: right; color: var(--color-text-muted);">{countTermsInCategory(cat)}</td>
+                </tr>
+              </a>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <p id="no-results" class="hidden text-center py-4 text-gray-500">No matching categories found</p>
+      <p id="no-results" class="hidden text-center py-6" style="color: var(--color-text-muted);">未找到匹配的类别</p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .category-row {
+    display: table-row;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .category-row:hover td {
+    background-color: var(--color-primary-light);
+  }
+</style>
 
 <script>
   const filterInput = document.getElementById('category-filter');

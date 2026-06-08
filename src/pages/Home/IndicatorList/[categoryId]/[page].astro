@@ -41,20 +41,32 @@ const indicators = pageTerms.map(term => ({
 }));
 ---
 
-<Layout title={`Indicator Search - ${category.uhoiCode}`}>
-  <div class="flex flex-col lg:flex-row gap-6">
-    <uhoi-indicator-list
-      id="indicator-list"
-      class="w-full lg:w-1/2"
-      indicators={JSON.stringify(indicators)}
-      current-page={currentPage}
-      total-pages={totalPages}
-      category-id={category.mpsRef}
-      detail-url-prefix="/partial/term-detail"
-      page-url-prefix={`/Home/IndicatorList/${btoa(category.uhoiCode)}`}
-    ></uhoi-indicator-list>
+<Layout title={`${category.uhoiCode} - ${category.name}`}>
+  <div class="mb-6 animate-fade-in-up">
+    <h1 class="text-2xl mb-2" style="font-family: var(--font-serif); color: var(--color-primary);">
+      {category.uhoiCode}
+    </h1>
+    <p class="text-lg" style="color: var(--color-text-muted);">{category.name}</p>
+  </div>
 
-    <uhoi-indicator-detail id="indicator-detail" class="w-full lg:w-1/2"></uhoi-indicator-detail>
+  <div class="max-w-7xl lg:ml-12">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <div class="w-full lg:w-[38%] animate-fade-in-up delay-1">
+        <uhoi-indicator-list
+          id="indicator-list"
+          indicators={JSON.stringify(indicators)}
+          current-page={currentPage}
+          total-pages={totalPages}
+          category-id={category.mpsRef}
+          detail-url-prefix="/partial/term-detail"
+          page-url-prefix={`/Home/IndicatorList/${btoa(category.uhoiCode)}`}
+        ></uhoi-indicator-list>
+      </div>
+
+      <div class="w-full lg:w-[62%] lg:min-w-[400px] animate-fade-in-up delay-2">
+        <uhoi-indicator-detail id="indicator-detail"></uhoi-indicator-detail>
+      </div>
+    </div>
   </div>
 </Layout>
 

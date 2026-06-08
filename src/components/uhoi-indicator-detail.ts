@@ -10,34 +10,37 @@ export class UhoiIndicatorDetail extends LitElement {
     }
 
     .placeholder-wrapper {
-      background-color: #f3f4f6;
-      border-radius: 0.25rem;
-      padding: 1rem;
+      background-color: var(--color-bg-subtle, #fafafa);
+      border: 1px solid var(--color-border, #f0f0f0);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
     }
 
     .placeholder {
-      color: #9ca3af;
-      text-align: center;
-      padding: 2rem 0;
+      color: var(--color-text-muted, #9ca3af);
+      font-size: 0.9375rem;
     }
 
     .detail-card {
-      background-color: white;
-      border-radius: 0.5rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      background-color: var(--color-bg, #ffffff);
+      border: 1px solid var(--color-border, #f0f0f0);
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px var(--color-shadow, rgba(0, 0, 0, 0.04));
       padding: 1.5rem;
-      transition: transform 0.2s;
+      transition: box-shadow 0.2s ease;
     }
 
     .detail-card:hover {
-      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--color-shadow-hover, rgba(0, 0, 0, 0.08));
     }
 
     .title {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 600;
-      color: #2563eb;
-      margin-bottom: 0.5rem;
+      color: var(--color-primary, #0066cc);
+      margin-bottom: 0.75rem;
+      font-family: var(--font-serif, 'Noto Serif SC', serif);
     }
 
     .title a {
@@ -47,23 +50,27 @@ export class UhoiIndicatorDetail extends LitElement {
 
     .divider {
       border: none;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid var(--color-border-strong, #e5e5e5);
       margin: 1rem 0;
     }
 
     .fields {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1rem;
+      align-items: baseline;
     }
 
-    .field {
-      color: #4b5563;
-      line-height: 1.5;
+    .field-label {
+      color: var(--color-text-muted, #9ca3af);
+      font-size: 0.875rem;
+      white-space: nowrap;
     }
 
-    .field b {
-      font-weight: 600;
+    .field-value {
+      color: var(--color-text, #374151);
+      font-size: 0.9375rem;
+      white-space: nowrap;
     }
   `;
 
@@ -84,16 +91,26 @@ export class UhoiIndicatorDetail extends LitElement {
               </h2>
               <hr class="divider" />
               <div class="fields">
-                <p class="field"><b>UHOI:</b> <slot name="uhoi"></slot></p>
-                <p class="field"><b>Concept Category:</b> <slot name="concept-category"></slot></p>
-                <p class="field"><b>Concept Subcategory:</b> <slot name="concept-subcategory"></slot></p>
-                <p class="field"><b>Term:</b> <slot name="term"></slot></p>
-                <p class="field"><b>Description:</b> <slot name="description"></slot></p>
-                <p class="field"><b>Measurement Code:</b> <slot name="measurement-code"></slot></p>
-                <p class="field"><b>Type:</b> <slot name="type"></slot></p>
-                <p class="field"><b>Unit:</b> <slot name="unit"></slot></p>
-                <p class="field"><b>Logic ID:</b> <slot name="logic-id"></slot></p>
-                <p class="field"><b>VariableID:</b> <slot name="variable-id"></slot></p>
+                <span class="field-label">UHOI</span>
+                <span class="field-value"><slot name="uhoi"></slot></span>
+                <span class="field-label">Concept Category</span>
+                <span class="field-value"><slot name="concept-category"></slot></span>
+                <span class="field-label">Concept Subcategory</span>
+                <span class="field-value"><slot name="concept-subcategory"></slot></span>
+                <span class="field-label">Term</span>
+                <span class="field-value"><slot name="term"></slot></span>
+                <span class="field-label">Description</span>
+                <span class="field-value"><slot name="description"></slot></span>
+                <span class="field-label">Measurement Code</span>
+                <span class="field-value"><slot name="measurement-code"></slot></span>
+                <span class="field-label">Type</span>
+                <span class="field-value"><slot name="type"></slot></span>
+                <span class="field-label">Unit</span>
+                <span class="field-value"><slot name="unit"></slot></span>
+                <span class="field-label">Logic ID</span>
+                <span class="field-value"><slot name="logic-id"></slot></span>
+                <span class="field-label">Variable ID</span>
+                <span class="field-value"><slot name="variable-id"></slot></span>
               </div>
             </div>
           `);
