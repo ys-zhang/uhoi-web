@@ -1,10 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-// Only available in dev builds - redirect to error page in production
-if (!import.meta.env.DEV) {
-  return Astro.redirect('/404');
-}
+// Only build in dev mode - skip during production build
+export const prerender = import.meta.env.DEV;
 ---
 
 <Layout title="Lit Components Demo">

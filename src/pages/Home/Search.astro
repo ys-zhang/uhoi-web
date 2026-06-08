@@ -3,34 +3,76 @@ import Layout from '../../layouts/Layout.astro';
 import SearchHeader from '../../components/SearchHeader.astro';
 import { getAllUhoiCategories, countTermsInCategory, type UhoiCategoryWithTerms } from '../../data/uhoi';
 
-const searchContent = Astro.url.searchParams.get('SearchContent') || '';
 const cats = await getAllUhoiCategories();
 const categoryList: UhoiCategoryWithTerms[] = Object.values(cats).sort((a, b) =>
   countTermsInCategory(b) - countTermsInCategory(a)
 );
+
+const categoryListJson = JSON.stringify(categoryList.map(cat => ({
+  uhoiCode: cat.uhoiCode,
+  name: cat.name,
+  count: countTermsInCategory(cat),
+  url: `/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`
+})));
 ---
 
 <Layout title="Indicator Search">
-  <SearchHeader searchValue={searchContent} />
+  <SearchHeader />
 
   <section class="search-results flex justify-center py-8">
-    <div class="table border-collapse table-auto w-full text-sm max-w-4xl">
-      <div class="table-header-group">
-        <div class="table-row">
-          <div class="table-cell border-b font-medium p-4 pl-8 pt-0 pb-3 text-slate-700 text-left">Category</div>
-          <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Description</div>
-          <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Count</div>
+    <div class="w-full max-w-4xl px-4">
+      <div class="mb-4">
+        <input
+          id="category-filter"
+          type="search"
+          placeholder="Filter categories..."
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div class="table border-collapse table-auto w-full text-sm">
+        <div class="table-header-group">
+          <div class="table-row">
+            <div class="table-cell border-b font-medium p-4 pl-8 pt-0 pb-3 text-slate-700 text-left">Category</div>
+            <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Description</div>
+            <div class="table-cell border-b font-medium p-4 pr-8 pt-0 pb-3 text-slate-700 text-left">Count</div>
+          </div>
+        </div>
+        <div id="category-list" class="table-row-group bg-white">
+          {categoryList.map((cat) => (
+            <a href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`} class="table-row hover:bg-gray-200 cursor-pointer category-row" data-search={`${cat.uhoiCode} ${cat.name}`.toLowerCase()}>
+              <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.uhoiCode}</div>
+              <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.name}</div>
+              <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{countTermsInCategory(cat)}</div>
+            </a>
+          ))}
         </div>
       </div>
-      <div class="table-row-group bg-white">
-        {categoryList.map((cat) => (
-          <a href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`} class="table-row hover:bg-gray-200 cursor-pointer" aria-label={`View ${cat.name} indicators`}>
-            <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.uhoiCode}</div>
-            <div class="table-cell border-b border-slate-200 p-3 pl-8 text-slate-500">{cat.name}</div>
-            <div class="table-cell border-b border-slate-200 p-3 pr-8 text-slate-500">{countTermsInCategory(cat)}</div>
-          </a>
-        ))}
-      </div>
+      <p id="no-results" class="hidden text-center py-4 text-gray-500">No matching categories found</p>
     </div>
   </section>
 </Layout>
+
+<script>
+  const filterInput = document.getElementById('category-filter');
+  const categoryRows = document.querySelectorAll('.category-row');
+  const noResults = document.getElementById('no-results');
+
+  filterInput?.addEventListener('input', (e) => {
+    const query = (e.target as HTMLInputElement).value.toLowerCase();
+    let visibleCount = 0;
+
+    categoryRows.forEach((row) => {
+      const searchText = row.getAttribute('data-search') || '';
+      if (searchText.includes(query)) {
+        (row as HTMLElement).style.display = '';
+        visibleCount++;
+      } else {
+        (row as HTMLElement).style.display = 'none';
+      }
+    });
+
+    if (noResults) {
+      noResults.classList.toggle('hidden', visibleCount > 0);
+    }
+  });
+</script>
