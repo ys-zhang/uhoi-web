@@ -42,7 +42,7 @@ const indicators = pageTerms.map(term => ({
 ---
 
 <Layout title={`${category.uhoiCode} - ${category.name}`}>
-  <div class="mb-6 animate-fade-in-up">
+  <div class="mb-6 opacity-0 animate-[fade-in-up_0.5s_ease-out_forwards]">
     <h1 class="text-2xl mb-2" style="font-family: var(--font-serif); color: var(--color-primary);">
       {category.uhoiCode}
     </h1>
@@ -51,7 +51,7 @@ const indicators = pageTerms.map(term => ({
 
   <div class="max-w-7xl lg:ml-12">
     <div class="flex flex-col lg:flex-row gap-6">
-      <div class="w-full lg:w-[38%] animate-fade-in-up delay-1">
+      <div class="w-full lg:w-[38%] opacity-0 animate-[fade-in-up_0.5s_ease-out_0.1s_forwards]">
         <uhoi-indicator-list
           id="indicator-list"
           indicators={JSON.stringify(indicators)}
@@ -63,7 +63,7 @@ const indicators = pageTerms.map(term => ({
         ></uhoi-indicator-list>
       </div>
 
-      <div class="w-full lg:w-[62%] lg:min-w-[400px] animate-fade-in-up delay-2">
+      <div class="w-full lg:w-[62%] lg:min-w-[400px] opacity-0 animate-[fade-in-up_0.5s_ease-out_0.2s_forwards]">
         <uhoi-indicator-detail id="indicator-detail"></uhoi-indicator-detail>
       </div>
     </div>

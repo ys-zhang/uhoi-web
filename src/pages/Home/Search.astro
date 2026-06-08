@@ -7,19 +7,12 @@ const cats = await getAllUhoiCategories();
 const categoryList: UhoiCategoryWithTerms[] = Object.values(cats).sort((a, b) =>
   countTermsInCategory(b) - countTermsInCategory(a)
 );
-
-const categoryListJson = JSON.stringify(categoryList.map(cat => ({
-  uhoiCode: cat.uhoiCode,
-  name: cat.name,
-  count: countTermsInCategory(cat),
-  url: `/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`
-})));
 ---
 
 <Layout title="Indicator Search">
   <SearchHeader />
 
-  <section class="search-results animate-fade-in-up delay-2">
+  <section class="search-results opacity-0 animate-[fade-in-up_0.5s_ease-out_0.2s_forwards]">
     <div class="w-full max-w-4xl mx-auto">
       <div class="mb-6">
         <input
@@ -40,21 +33,18 @@ const categoryListJson = JSON.stringify(categoryList.map(cat => ({
             </tr>
           </thead>
           <tbody id="category-list">
-            {categoryList.map((cat, index) => (
-              <a
-                href={`/Home/IndicatorList/${btoa(cat.uhoiCode)}/1`}
-                class="category-row animate-fade-in-up"
-                style={`animation-delay: ${0.1 + index * 0.03}s;`}
+            {categoryList.map((cat) => (
+              <tr
+                class="category-row cursor-pointer"
+                onclick={`window.location.href='/Home/IndicatorList/${btoa(cat.uhoiCode)}/1'`}
                 data-search={`${cat.uhoiCode} ${cat.name}`.toLowerCase()}
               >
-                <tr>
-                  <td>
-                    <span class="font-medium" style="color: var(--color-primary);">{cat.uhoiCode}</span>
-                  </td>
-                  <td style="color: var(--color-text);">{cat.name}</td>
-                  <td style="text-align: right; color: var(--color-text-muted);">{countTermsInCategory(cat)}</td>
-                </tr>
-              </a>
+                <td>
+                  <span class="font-medium" style="color: var(--color-primary);">{cat.uhoiCode}</span>
+                </td>
+                <td style="color: var(--color-text);">{cat.name}</td>
+                <td style="text-align: right; color: var(--color-text-muted);">{countTermsInCategory(cat)}</td>
+              </tr>
             ))}
           </tbody>
         </table>
@@ -63,18 +53,6 @@ const categoryListJson = JSON.stringify(categoryList.map(cat => ({
     </div>
   </section>
 </Layout>
-
-<style>
-  .category-row {
-    display: table-row;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .category-row:hover td {
-    background-color: var(--color-primary-light);
-  }
-</style>
 
 <script>
   const filterInput = document.getElementById('category-filter');
